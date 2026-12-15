@@ -1,7 +1,7 @@
 /* VMAIL envelope (standalone, for embedding).
-   The stage is a square. The sideways envelope pictures (1920x1483) and the
-   standing ones (1483x1920) are both centered in it; the sideways ones are
-   turned -90deg so they land exactly on the standing ones. */
+   Every envelope picture is upright (1483 x 1920, flap on top) and lined up
+   on the same canvas, so they can be swapped without anything jumping.
+   Both layers sit in the same spot inside a square stage. */
 
 html, body {
   margin: 0;
@@ -14,13 +14,11 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-family: 'M PLUS 1', sans-serif;
-  font-weight: 800;
   overflow: hidden;
 }
 
 .envelope-stage {
-  --size: min(94vw, calc(100vh - 70px));
+  --size: min(94vw, calc(100vh / 1.1));
   position: relative;
   width: var(--size);
   height: var(--size);
@@ -35,30 +33,27 @@ body {
   outline-offset: 4px;
 }
 
-.env-land,
-.env-port {
+/* 1483 x 1920, centered in the square */
+.env-layer {
   position: absolute;
-}
-
-.env-land {               /* 1920 x 1483 */
-  left: 0;
-  width: 100%;
-  top: 11.38%;
-  height: 77.24%;
-  transform: rotate(-90deg);
-}
-
-.env-port {               /* 1483 x 1920 */
   top: 0;
   height: 100%;
   left: 11.38%;
   width: 77.24%;
-  visibility: hidden;
-  clip-path: inset(-40% -40% 19.4% -40%); /* hide anything below the envelope's bottom edge */
 }
 
-.env-land img,
-.env-port > img {
+.env-closed {
+  transform-origin: 51.25% 50%; /* the middle of the envelope, so it flips in place */
+}
+
+.env-open {
+  visibility: hidden;
+  /* hide anything below the envelope's bottom edge (a little above it,
+     since the scan's edge isn't perfectly straight) */
+  clip-path: inset(-40% -40% 20% -40%);
+}
+
+.env-layer > img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -71,27 +66,17 @@ body {
   opacity: 0;
 }
 
-.env-port > img.mail-item {
+/* The mail and the logo are placed by settings.js */
+.env-layer > img.mail-item,
+.env-layer > img.env-logo {
   inset: auto;
   height: auto;
+}
+
+.env-layer > img.mail-item {
   top: 44%;               /* hidden inside the pocket */
 }
 
-.env-port > img.env-logo {
-  inset: auto;
-  height: auto;
-}
-
-.env-land img.env-logo-land {
-  inset: auto;
-  height: auto;
-  transform: translate(-50%, -50%) rotate(90deg); /* upright once the envelope is turned */
-  visibility: hidden;     /* only on the back */
-}
-
-.mail-hint {
-  margin: 8px 0 0;
-  font-size: 1rem;
-  text-transform: uppercase;
-  transition: opacity 0.3s;
+.env-closed > img.env-logo {
+  visibility: hidden;     /* only on the back, not the addressed front */
 }
