@@ -32,8 +32,4 @@ window.ENVELOPE_SETTINGS = {
   // left/top place its top-left corner (bigger = right/lower).
   logo: { picture: 'vmail_text.png', name: 'VMAIL', left: '21.2%', top: '52.4%', width: '60%' },
 
-  // The words under the envelope
-  hintClosed: 'click the envelope',
-  hintOpen: 'click to close',
-
 };
