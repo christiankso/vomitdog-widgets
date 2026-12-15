@@ -1,0 +1,85 @@
+/* VMAIL envelope (standalone, for embedding).
+   The stage is a square. The sideways envelope pictures (1920x1483) and the
+   standing ones (1483x1920) are both centered in it; the sideways ones are
+   turned -90deg so they land exactly on the standing ones. */
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'M PLUS 1', sans-serif;
+  font-weight: 800;
+  overflow: hidden;
+}
+
+.envelope-stage {
+  --size: min(94vw, calc(100vh - 70px));
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  margin-top: calc(var(--size) * 0.08); /* room for the receipt to rise */
+  perspective: 1600px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.envelope-stage:focus-visible {
+  outline: 2px dashed black;
+  outline-offset: 4px;
+}
+
+.env-land,
+.env-port {
+  position: absolute;
+}
+
+.env-land {               /* 1920 x 1483 */
+  left: 0;
+  width: 100%;
+  top: 11.38%;
+  height: 77.24%;
+  transform: rotate(-90deg);
+}
+
+.env-port {               /* 1483 x 1920 */
+  top: 0;
+  height: 100%;
+  left: 11.38%;
+  width: 77.24%;
+  visibility: hidden;
+  clip-path: inset(-40% -40% 19.4% -40%); /* hide anything below the envelope's bottom edge */
+}
+
+.env-land img,
+.env-port > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.env-flap {
+  opacity: 0;
+}
+
+.env-port > img.mail-item {
+  inset: auto;
+  height: auto;
+  top: 44%;               /* hidden inside the pocket */
+}
+
+.mail-hint {
+  margin: 8px 0 0;
+  font-size: 1rem;
+  text-transform: uppercase;
+  transition: opacity 0.3s;
+}
