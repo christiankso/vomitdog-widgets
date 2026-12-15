@@ -23,7 +23,12 @@
     </div>
   </div>
 
-  <script src="settings.js"></script>
+  <!-- ?mail=2026-11 shows a past VMAIL from the "past" folder instead of settings.js -->
+  <script>
+    var mail = new URLSearchParams(location.search).get('mail');
+    var file = mail && /^[\w-]+$/.test(mail) ? 'past/' + mail + '.js' : 'settings.js';
+    document.write('<script src="' + file + '"><\/script>');
+  </script>
   <script src="envelope.js"></script>
 </body>
 </html>
