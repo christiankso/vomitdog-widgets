@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VMAIL envelope</title>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="envelope.css">
+</head>
+<body>
+  <div class="envelope-stage" id="envelope" role="button" tabindex="0" aria-label="Open the envelope">
+    <!-- Closed envelope: front, flipping to the back, flap opening -->
+    <div class="env-land" id="envLand">
+      <img id="envFace" src="images/FRONT_ADDRESSED.png" alt="Envelope">
+      <img id="envFlap" class="env-flap" src="images/OPEN_FRONT.png" alt="">
+    </div>
+    <!-- Open envelope: back, the mail (added from settings.js), then the pocket -->
+    <div class="env-port" id="envPort">
+      <img src="images/OPEN_FRONT_2.png" alt="">
+      <img id="envPocket" src="images/OPEN_FRONT_NO_BACK.png" alt="">
+    </div>
+  </div>
+  <p class="mail-hint" id="mailHint"></p>
+
+  <script src="settings.js"></script>
+  <script src="envelope.js"></script>
+</body>
+</html>
