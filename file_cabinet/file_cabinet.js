@@ -174,10 +174,10 @@ function openMail(entry) {
     const frame = document.createElement('iframe');
     frame.title = entry.title || 'VMAIL';
     // 'current' = the live envelope; anything else = a full copy of an
-    // envelope kept in its own folder inside archive/
+    // envelope kept in its own folder in the archive/ folder
     frame.src = entry.vmail === 'current'
       ? '../envelope/'
-      : encodeURIComponent(entry.vmail) + '/';
+      : '../archive/' + encodeURIComponent(entry.vmail) + '/';
     popoutBody.appendChild(frame);
   } else {
     const photos = document.createElement('div');

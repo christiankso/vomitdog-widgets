@@ -11,12 +11,12 @@
 //  1. An interactive VMAIL (the envelope that opens):
 //       { year: 2026, month: 12, title: 'December VMAIL', vmail: 'current' },
 //     'current' = the live envelope (the envelope/ folder).
-//     When a month is over, move the whole envelope/ folder into archive/
+//     When a month is over, move the whole envelope/ folder into the archive/ folder
 //     with a new name like envelope_12-2026 and write
 //     vmail: 'envelope_12-2026'. Then make a fresh envelope/ for the
 //     new month. Each past envelope keeps its own code and pictures.
 //
-//  2. Snail mail (photos / scans): put the pictures in archive/images
+//  2. Snail mail (photos / scans): put the pictures in file_cabinet/images
 //     and list them, front first:
 //       { year: 2025, month: 6, title: 'June snail mail',
 //         photos: ['2025-06-front.jpg', '2025-06-letter.jpg'] },
