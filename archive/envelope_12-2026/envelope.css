@@ -1,0 +1,82 @@
+/* VMAIL envelope (standalone, for embedding).
+   Every envelope picture is upright (1483 x 1920, flap on top) and lined up
+   on the same canvas, so they can be swapped without anything jumping.
+   Both layers sit in the same spot inside a square stage. */
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.envelope-stage {
+  --size: min(94vw, calc(100vh / 1.1));
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  margin-top: calc(var(--size) * 0.08); /* room for the receipt to rise */
+  perspective: 1600px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.envelope-stage:focus-visible {
+  outline: 2px dashed black;
+  outline-offset: 4px;
+}
+
+/* 1483 x 1920, centered in the square */
+.env-layer {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  left: 11.38%;
+  width: 77.24%;
+}
+
+.env-closed {
+  transform-origin: 51.25% 50%; /* the middle of the envelope, so it flips in place */
+}
+
+.env-open {
+  visibility: hidden;
+  /* hide anything below the envelope's bottom edge (a little above it,
+     since the scan's edge isn't perfectly straight) */
+  clip-path: inset(-40% -40% 20% -40%);
+}
+
+.env-layer > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.env-flap {
+  opacity: 0;
+}
+
+/* The mail and the logo are placed by settings.js */
+.env-layer > img.mail-item,
+.env-layer > img.env-logo {
+  inset: auto;
+  height: auto;
+}
+
+.env-layer > img.mail-item {
+  top: 44%;               /* hidden inside the pocket */
+}
+
+.env-closed > img.env-logo {
+  visibility: hidden;     /* only on the back, not the addressed front */
+}

@@ -176,8 +176,8 @@ function openMail(entry) {
     // 'current' = the live envelope; anything else = a full copy of an
     // envelope kept in its own folder in the archive/ folder
     frame.src = entry.vmail === 'current'
-      ? '../envelope/'
-      : '../archive/' + encodeURIComponent(entry.vmail) + '/';
+      ? '../envelope/index.html'
+      : '../archive/' + encodeURIComponent(entry.vmail) + '/index.html';
     popoutBody.appendChild(frame);
   } else {
     const photos = document.createElement('div');

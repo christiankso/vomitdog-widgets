@@ -23,6 +23,6 @@
 
 window.MAIL_ARCHIVE = [
 
-  { year: 2026, month: 12, title: 'December VMAIL', vmail: 'current' },
+  { year: 2026, month: 12, title: 'December VMAIL', vmail: 'envelope_12-2026' },
 
 ];
