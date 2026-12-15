@@ -3,16 +3,18 @@
 // =====================================================================
 //
 //  One line per month that had mail. Each year that appears here gets
-//  its own drawer in the cabinet (newest on top). Months with no line
+//  its own drawer in the cabinet (newest at the bottom). Months with no line
 //  show as empty folders.
 //
 //  Two kinds of mail:
 //
 //  1. An interactive VMAIL (the envelope that opens):
 //       { year: 2026, month: 12, title: 'December VMAIL', vmail: 'current' },
-//     'current' = the envelope as it is now (envelope/settings.js).
-//     For an older one, copy envelope/settings.js into envelope/past/
-//     named like 2026-11.js and write  vmail: '2026-11'.
+//     'current' = the live envelope (the envelope/ folder).
+//     When a month is over, move the whole envelope/ folder into archive/
+//     with a new name like envelope_12-2026 and write
+//     vmail: 'envelope_12-2026'. Then make a fresh envelope/ for the
+//     new month. Each past envelope keeps its own code and pictures.
 //
 //  2. Snail mail (photos / scans): put the pictures in archive/images
 //     and list them, front first:

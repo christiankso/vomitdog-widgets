@@ -173,9 +173,11 @@ function openMail(entry) {
   if (entry.vmail) {
     const frame = document.createElement('iframe');
     frame.title = entry.title || 'VMAIL';
+    // 'current' = the live envelope; anything else = a full copy of an
+    // envelope kept in its own folder inside archive/
     frame.src = entry.vmail === 'current'
       ? '../envelope/'
-      : '../envelope/?mail=' + encodeURIComponent(entry.vmail);
+      : encodeURIComponent(entry.vmail) + '/';
     popoutBody.appendChild(frame);
   } else {
     const photos = document.createElement('div');
