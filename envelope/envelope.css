@@ -77,6 +77,18 @@ body {
   top: 44%;               /* hidden inside the pocket */
 }
 
+.env-port > img.env-logo {
+  inset: auto;
+  height: auto;
+}
+
+.env-land img.env-logo-land {
+  inset: auto;
+  height: auto;
+  transform: translate(-50%, -50%) rotate(90deg); /* upright once the envelope is turned */
+  visibility: hidden;     /* only on the back */
+}
+
 .mail-hint {
   margin: 8px 0 0;
   font-size: 1rem;

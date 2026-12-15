@@ -32,6 +32,41 @@ const items = settings.items.map(item => {
   return img;
 });
 
+// The logo on the back of the envelope. It's there whenever the back shows:
+// once on the open envelope (in front of the pocket), and once on the
+// sideways pictures used for the flip and the flap.
+const logo = document.createElement('img');
+logo.className = 'env-logo';
+logo.src = 'images/' + settings.logo.picture;
+logo.alt = settings.logo.name;
+logo.style.left = settings.logo.left;
+logo.style.top = settings.logo.top;
+logo.style.width = settings.logo.width;
+port.appendChild(logo);
+
+const landLogo = document.createElement('img');
+landLogo.className = 'env-logo-land';
+landLogo.src = logo.src;
+landLogo.alt = '';
+land.appendChild(landLogo);
+
+// Work out the same spot on the sideways pictures (1920 x 1483, turned -90deg)
+landLogo.addEventListener('load', () => {
+  const pct = v => parseFloat(v) / 100;
+  const w = pct(settings.logo.width) * 1483;
+  const h = w * landLogo.naturalHeight / landLogo.naturalWidth;
+  const centerX = pct(settings.logo.left) * 1483 + w / 2;
+  const centerY = pct(settings.logo.top) * 1920 + h / 2;
+  landLogo.style.left = (1920 - centerY) / 1920 * 100 + '%';
+  landLogo.style.top = centerX / 1483 * 100 + '%';
+  landLogo.style.width = w / 1920 * 100 + '%';
+});
+
+function showFace(src) {
+  face.src = src;
+  landLogo.style.visibility = src === BACK ? 'visible' : 'hidden';
+}
+
 hint.textContent = settings.hintClosed;
 
 // The envelope pictures are scanned sideways; turning them -90deg stands
@@ -48,7 +83,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 
 async function flip(newFace) {
   await play(land, [flipTo(0), flipTo(90)], { duration: 320, easing: 'ease-in' });
-  face.src = newFace;
+  showFace(newFace);
   await play(land, [flipTo(-90), flipTo(0)], { duration: 320, easing: 'ease-out' });
 }
 
