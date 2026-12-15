@@ -6,6 +6,7 @@ and each gets its own web address through GitHub Pages:
 | Widget | Folder | Web address |
 |---|---|---|
 | VMAIL envelope | [`envelope/`](envelope/) | `https://yourname.github.io/vomitdog-widgets/envelope/` |
+| VMAIL archive | [`archive/`](archive/) | `https://yourname.github.io/vomitdog-widgets/archive/` |
 
 Each widget's folder has its own README with how to edit it and how to put
 it on a Readymag page.

@@ -1,0 +1,271 @@
+/* VMAIL archive: a metal filing cabinet. Pull a year's drawer open, then
+   flip through the month folders like you would in real life. */
+
+:root {
+  --ink: #111;
+  --paper: #f7f2e8;
+  --steel: #8a5a34;        /* wood (names kept so nothing else changes) */
+  --steel-light: #b07a4a;
+  --steel-dark: #4e301b;
+  --manila: #dcbf86;
+  --manila-dark: #b8955a;
+  --grain: repeating-linear-gradient(92deg, rgba(0,0,0,.08) 0 2px, transparent 2px 9px, rgba(255,255,255,.05) 9px 11px, transparent 11px 17px);
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  font-family: 'M PLUS 1 Code', monospace;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+button { font: inherit; color: inherit; }
+
+.cabinet-view, .drawer-view {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+[hidden] { display: none !important; }
+
+.hint { margin: 0; text-transform: uppercase; font-size: 0.9rem; }
+
+/* ---------- Closed cabinet ---------- */
+.cabinet {
+  width: min(340px, 80vw);
+  padding: 14px 14px 22px;
+  background: var(--grain), linear-gradient(90deg, var(--steel-dark), var(--steel) 8%, var(--steel-light) 50%, var(--steel) 92%, var(--steel-dark));
+  border: 3px solid var(--ink);
+  border-radius: 6px 6px 2px 2px;
+  box-shadow: 10px 10px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  perspective: 700px;
+}
+
+.drawer {
+  all: unset;
+  box-sizing: border-box;
+  height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: var(--grain), linear-gradient(180deg, var(--steel-light), var(--steel));
+  border: 3px solid var(--ink);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.drawer:hover { transform: translateZ(14px); }
+.drawer:focus-visible { outline: 2px dashed var(--ink); outline-offset: 3px; }
+.drawer.empty-slot { cursor: default; }
+.drawer.empty-slot:hover { transform: none; }
+.drawer.pulling { animation: pull 0.45s ease-in forwards; }
+@keyframes pull {
+  to { transform: translateZ(260px) translateY(20px); opacity: 0.6; }
+}
+
+.label {                         /* the card holder */
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: inset 0 0 0 3px var(--steel-light);
+  padding: 3px 18px;
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.12em;
+}
+.handle {
+  width: 96px;
+  height: 14px;
+  border: 3px solid var(--ink);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(180deg, transparent 40%, var(--steel-dark));
+}
+
+/* ---------- Open drawer, from the side ---------- */
+.drawer-view { justify-content: flex-end; padding-bottom: 6vh; box-sizing: border-box; }
+
+.shelf {
+  --spine: clamp(26px, 4.2vw, 44px);   /* how thick each folder looks */
+  --fh: min(46vh, 340px);              /* folder height */
+  position: relative;
+  width: 100vw;
+  height: calc(var(--fh) * 1.55);
+  overflow: hidden;
+  animation: slideOut 0.6s cubic-bezier(.2,.9,.3,1);
+}
+@keyframes slideOut {                  /* slides out from the right */
+  from { transform: translateX(100vw); }
+}
+
+/* the far wall of the drawer, seen just over the folders */
+.shelf-back {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: calc(var(--fh) * 0.62);
+  background: var(--grain), linear-gradient(180deg, var(--steel-dark), #3a2414);
+  border-top: 3px solid var(--ink);
+}
+
+/* the near wall, hiding the bottom of the folders */
+.shelf-front {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: calc(var(--fh) * 0.42);
+  background: var(--grain), linear-gradient(180deg, var(--steel-light), var(--steel) 60%, var(--steel-dark));
+  border-top: 3px solid var(--ink);
+  box-shadow: 0 -6px 10px rgba(0,0,0,.25);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 5vw;
+  z-index: 50;
+}
+
+.folders { position: absolute; inset: 0; }
+
+/* ---------- Folders, edge on ---------- */
+.folder {
+  all: unset;
+  box-sizing: border-box;
+  position: absolute;
+  bottom: calc(var(--fh) * 0.08);
+  left: 50%;
+  width: var(--spine);
+  height: var(--fh);
+  margin-left: calc(var(--spine) / -2);
+  background: linear-gradient(90deg, var(--manila-dark), var(--manila) 30%, var(--manila) 70%, var(--manila-dark));
+  border: 2px solid var(--ink);
+  border-radius: 3px 3px 0 0;
+  transition: transform 0.4s cubic-bezier(.3,.8,.3,1), opacity 0.3s;
+  cursor: pointer;
+}
+.folder::before {                      /* the top edge, seen a little from above */
+  content: '';
+  position: absolute;
+  left: -2px; right: -2px; top: -7px;
+  height: 6px;
+  background: #efdcae;
+  border: 2px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+}
+.tab {                                 /* the month, written up the spine */
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  writing-mode: vertical-rl;
+  font-weight: 700;
+  font-size: clamp(0.65rem, 1.4vw, 0.85rem);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.tab span {
+  display: inline-block;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  padding: 6px 1px;
+}
+.folder.has-mail { background: linear-gradient(90deg, #d9b56a, #edd39a 30%, #edd39a 70%, #d9b56a); }
+.folder.has-mail::after {              /* paper poking out the top */
+  content: '';
+  position: absolute;
+  left: 3px; right: 3px; top: -16px;
+  height: 10px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+}
+.folder.new-year .tab span { background: #111; color: var(--paper); }
+.folder:not(.has-mail) .tab span { color: #8b7a55; background: #efe3c4; }
+.folder.current { z-index: 40; }
+.folder.current:focus-visible { outline: 2px dashed var(--ink); outline-offset: 4px; }
+.folder.current.has-mail:hover { filter: brightness(1.06); }
+
+/* ---------- Controls ---------- */
+.controls {
+  margin-top: 50px;
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.arrow {
+  all: unset;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 1rem;
+}
+.arrow:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.arrow:disabled { opacity: 0.3; cursor: default; }
+.arrow:focus-visible { outline: 2px dashed var(--ink); outline-offset: 3px; }
+.now { min-width: 150px; text-align: center; font-weight: 700; font-size: 1.3rem; text-transform: uppercase; }
+.now-sub { font-weight: 400; font-size: 0.8rem; }
+
+.text-btn {
+  all: unset;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.text-btn:focus-visible { outline: 2px dashed var(--ink); }
+
+/* ---------- The mail popping out ---------- */
+.popout {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 18, 14, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  z-index: 10;
+}
+.popout-card {
+  width: min(720px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  animation: popUp 0.5s cubic-bezier(.2,.9,.3,1.25);
+}
+@keyframes popUp {
+  from { transform: translateY(60vh) rotate(-6deg); opacity: 0; }
+}
+.popout-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 3px solid var(--ink);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.popout-body { overflow: auto; }
+.popout-body iframe {
+  display: block;
+  width: 100%;
+  height: min(78vh, 680px);
+  border: 0;
+}
+.photos { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
+.photos img { width: 100%; border: 2px solid var(--ink); }
