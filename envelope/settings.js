@@ -28,6 +28,10 @@ window.ENVELOPE_SETTINGS = {
     { picture: 'angel_upright.png',        name: 'Angel sticker', left: '55%',  width: '32.7%', rise: '19%' },
   ],
 
+  // The logo on the back of the envelope (it shows whenever the back does).
+  // left/top place its top-left corner (bigger = right/lower).
+  logo: { picture: 'vmail_text.png', name: 'VMAIL', left: '21.2%', top: '52.4%', width: '60%' },
+
   // The words under the envelope
   hintClosed: 'click the envelope',
   hintOpen: 'click to close',
