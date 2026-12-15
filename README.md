@@ -6,7 +6,9 @@ and each gets its own web address through GitHub Pages:
 | Widget | Folder | Web address |
 |---|---|---|
 | VMAIL envelope | [`envelope/`](envelope/) | `https://yourname.github.io/vomitdog-widgets/envelope/` |
-| VMAIL archive | [`archive/`](archive/) | `https://yourname.github.io/vomitdog-widgets/archive/` |
+| File cabinet (past mail) | [`file_cabinet/`](file_cabinet/) | `https://yourname.github.io/vomitdog-widgets/file_cabinet/` |
+
+Past envelopes are kept in [`archive/`](archive/), one folder per month.
 
 Each widget's folder has its own README with how to edit it and how to put
 it on a Readymag page.

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File cabinet</title>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1+Code:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="file_cabinet.css">
+</head>
+<body>
+  <!-- Closed: the cabinet, one drawer per year (built from mail-list.js) -->
+  <div class="cabinet-view" id="cabinetView">
+    <div class="cabinet" id="cabinet"></div>
+    <p class="hint">pull open a drawer</p>
+  </div>
+
+  <!-- Open: looking down into one drawer, flipping through the folders -->
+  <div class="drawer-view" id="drawerView" hidden>
+    <!-- Side view of the drawer, wall to wall. The folders stand in a row
+         and slide left/right; the one in the middle is lifted up. -->
+    <div class="shelf" id="scene">
+      <div class="shelf-back"></div>
+      <div class="folders" id="folders"></div>
+      <div class="shelf-front"></div>
+    </div>
+
+    <div class="controls">
+      <button class="arrow" id="prev" aria-label="Earlier month">◀</button>
+      <div class="now">
+        <div id="nowMonth"></div>
+        <div class="now-sub" id="nowSub"></div>
+      </div>
+      <button class="arrow" id="next" aria-label="Later month">▶</button>
+    </div>
+    <button class="text-btn" id="shut">⟵ SHUT DRAWER</button>
+  </div>
+
+  <!-- Where the mail pops out -->
+  <div class="popout" id="popout" hidden>
+    <div class="popout-card">
+      <div class="popout-head">
+        <span id="popoutTitle"></span>
+        <button class="text-btn" id="popoutClose" aria-label="Put it back">PUT BACK ×</button>
+      </div>
+      <div class="popout-body" id="popoutBody"></div>
+    </div>
+  </div>
+
+  <script src="mail-list.js"></script>
+  <script src="file_cabinet.js"></script>
+</body>
+</html>
