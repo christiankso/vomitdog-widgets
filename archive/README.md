@@ -10,10 +10,11 @@ Web address: `https://yourname.github.io/vomitdog-widgets/archive/`
 
 Edit `mail-list.js` (the notes at its top show both kinds of entry):
 
-- **Interactive VMAIL:** before you change the envelope for next month,
-  copy `envelope/settings.js` into `envelope/past/` named like `2026-12.js`,
-  then in `mail-list.js` change that month's `vmail: 'current'` to
-  `vmail: '2026-12'`. Keep the old pictures in `envelope/images`.
+- **Interactive VMAIL:** when a month is over, move the whole `envelope/`
+  folder into `archive/` with a name like `envelope_12-2026`, and in
+  `mail-list.js` change that month to `vmail: 'envelope_12-2026'`. Then
+  make the new month's `envelope/` (copy the old one and change it). Each
+  archived envelope keeps its own code and pictures, so they can differ a lot.
 - **Snail mail:** upload the photos to `archive/images`, then add a line
   with `photos: [...]`.
 

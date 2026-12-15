@@ -236,7 +236,7 @@ button { font: inherit; color: inherit; }
   align-items: center;
   justify-content: center;
   padding: 12px;
-  z-index: 10;
+  z-index: 100;           /* above the drawer */
 }
 .popout-card {
   width: min(720px, 100%);
