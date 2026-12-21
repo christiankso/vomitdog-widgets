@@ -1,0 +1,23 @@
+# VOMITDOG checkout server settings (Cloudflare Worker).
+# See README.md in this folder. The Stripe secret key does NOT go here:
+# set it with  npx wrangler secret put STRIPE_SECRET_KEY
+
+name = "vomitdog-checkout"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Where shoppers land after paying or backing out: the Readymag shop page
+SITE_URL = "https://your-readymag-site.com/shop/"
+
+# Web addresses allowed to use this server, comma separated, no slash at the end.
+# The GitHub Pages address (for the shop widget) plus the Readymag site's own
+# address (only needed if the cart is loaded straight onto Readymag pages).
+ALLOWED_ORIGINS = "https://yourname.github.io"
+
+# Countries to ship to, 2-letter codes, comma separated (e.g. "US,CA,GB")
+SHIP_TO = "US"
+
+# Shipping rate IDs from Stripe (shr_...), comma separated.
+# Leave "" to skip the shipping choice (e.g. if shipping is built into prices).
+SHIPPING_RATES = ""

@@ -6,6 +6,10 @@ and each gets its own web address through GitHub Pages:
 | Widget | Folder | Web address |
 |---|---|---|
 | VMAIL envelope | [`envelope/`](envelope/) | `https://yourname.github.io/vomitdog-widgets/envelope/` |
+| Shop + cart | [`cart/`](cart/) | `https://yourname.github.io/vomitdog-widgets/cart/` |
+
+The shop's checkout runs on a small server, not GitHub Pages: see
+[`checkout/`](checkout/).
 
 Each widget's folder has its own README with how to edit it and how to put
 it on a Readymag page.

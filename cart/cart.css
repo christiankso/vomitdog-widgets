@@ -1,0 +1,363 @@
+/* VOMITDOG shop cart. Everything is prefixed vd- so it can sit on a
+   Readymag page without bumping into Readymag's own styles. */
+
+.vd-shop-bar,
+.vd-grid,
+.vd-cart-toggle,
+.vd-overlay,
+.vd-drawer {
+  --vd-ink: #000;
+  --vd-paper: #f7f2e8;
+  --vd-line: 2px solid var(--vd-ink);
+  font-family: 'M PLUS 1', sans-serif;
+  font-weight: 800;
+  color: var(--vd-ink);
+  box-sizing: border-box;
+}
+
+.vd-shop-bar *,
+.vd-grid *,
+.vd-drawer * {
+  box-sizing: border-box;
+}
+
+.vd-cart-open,
+.vd-cart-open body {
+  overflow: hidden;
+}
+
+.vd-cart-open {
+  scrollbar-gutter: stable; /* the page doesn't jump sideways when the cart opens */
+}
+
+/* ---------- Buttons ---------- */
+.vd-button,
+.vd-cart-toggle {
+  font: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  border: var(--vd-line);
+  background: var(--vd-ink);
+  color: var(--vd-paper);
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.vd-button:hover:not(:disabled),
+.vd-cart-toggle:hover {
+  background: var(--vd-paper);
+  color: var(--vd-ink);
+}
+
+.vd-button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.vd-shop-bar button:focus-visible,
+.vd-grid button:focus-visible,
+.vd-cart-toggle:focus-visible,
+.vd-drawer button:focus-visible,
+.vd-drawer a:focus-visible {
+  outline: 2px dashed var(--vd-ink);
+  outline-offset: 3px;
+}
+
+/* ---------- Cart button ---------- */
+.vd-cart-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+}
+
+.vd-cart-toggle--floating {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483000;
+}
+
+.vd-badge {
+  min-width: 1.6em;
+  padding: 0 0.35em;
+  line-height: 1.6em;
+  text-align: center;
+  border-radius: 999px;
+  background: var(--vd-paper);
+  color: var(--vd-ink);
+  font-size: 0.85em;
+}
+
+.vd-cart-toggle:hover .vd-badge {
+  background: var(--vd-ink);
+  color: var(--vd-paper);
+}
+
+.vd-bump {
+  animation: vd-bump 0.35s ease-out;
+}
+
+@keyframes vd-bump {
+  40% { transform: scale(1.45); }
+}
+
+/* ---------- Shop page ---------- */
+.vd-shop-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px 24px;
+  background: var(--vd-paper);
+}
+
+.vd-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 24px;
+  padding: 8px 24px 40px;
+}
+
+.vd-card {
+  display: flex;
+  flex-direction: column;
+  border: var(--vd-line);
+  background: #fff;
+}
+
+.vd-card-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: 16px;
+  background: var(--vd-paper);
+  border-bottom: var(--vd-line);
+}
+
+.vd-card-info {
+  flex: 1;
+  padding: 14px 16px 4px;
+}
+
+.vd-card-name {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.vd-card-desc {
+  margin: 4px 0 0;
+  font-family: 'M PLUS 1 Code', monospace;
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+
+.vd-card-price {
+  margin: 8px 0 0;
+  font-size: 1.1rem;
+}
+
+.vd-add {
+  margin: 12px 16px 16px;
+}
+
+.vd-card--sold-out .vd-card-img {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+/* ---------- Slide-out cart ---------- */
+.vd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483001;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.vd-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2147483002;
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  background: var(--vd-paper);
+  border-left: var(--vd-line);
+  transform: translateX(100%);
+  transition: transform 0.25s ease-out;
+}
+
+.vd-overlay.vd-show { opacity: 1; }
+.vd-drawer.vd-show { transform: none; }
+
+.vd-drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  border-bottom: var(--vd-line);
+}
+
+.vd-drawer-title {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.vd-close {
+  font: inherit;
+  font-size: 2rem;
+  line-height: 1;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.vd-lines {
+  flex: 1;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0 20px;
+  list-style: none;
+}
+
+.vd-empty {
+  flex: 1;
+  margin: 0;
+  padding: 32px 20px;
+  font-family: 'M PLUS 1 Code', monospace;
+  font-weight: 400;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.vd-lines:empty,
+.vd-empty[hidden],
+.vd-drawer-foot[hidden] {
+  display: none;
+}
+
+.vd-line {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 14px;
+  align-items: start;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.vd-line-img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  background: #fff;
+  border: var(--vd-line);
+  padding: 4px;
+}
+
+.vd-line-name,
+.vd-line-price,
+.vd-line-total {
+  margin: 0;
+}
+
+.vd-line-price {
+  font-family: 'M PLUS 1 Code', monospace;
+  font-weight: 400;
+  font-size: 0.85rem;
+  margin-top: 2px;
+}
+
+.vd-stepper {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 8px;
+  border: var(--vd-line);
+}
+
+.vd-step {
+  font: inherit;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.vd-step:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.vd-qty {
+  min-width: 28px;
+  text-align: center;
+}
+
+.vd-line-side {
+  text-align: right;
+}
+
+.vd-remove {
+  font: inherit;
+  font-size: 0.75rem;
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.vd-drawer-foot {
+  padding: 16px 20px 20px;
+  border-top: var(--vd-line);
+}
+
+.vd-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+}
+
+.vd-note,
+.vd-message {
+  margin: 8px 0 0;
+  font-family: 'M PLUS 1 Code', monospace;
+  font-weight: 400;
+  font-size: 0.8rem;
+}
+
+.vd-message:empty {
+  display: none;
+}
+
+.vd-continue {
+  color: inherit;
+  font-family: 'M PLUS 1', sans-serif;
+  font-weight: 800;
+}
+
+.vd-checkout {
+  width: 100%;
+  margin-top: 14px;
+  font-size: 1.15rem;
+  padding: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-overlay,
+  .vd-drawer { transition: none; }
+  .vd-bump { animation: none; }
+}
