@@ -11,6 +11,7 @@
 //    left     how far from the envelope's left edge it sits
 //             (bigger number = further right)
 //    width    how wide it is
+//    rotate   (optional) turn it, e.g. '-90deg' = 90 degrees counterclockwise
 //    rise     how high it pops up when the envelope opens
 //             (bigger number = higher)
 //
@@ -22,10 +23,11 @@
 window.ENVELOPE_SETTINGS = {
 
   items: [
-    { picture: 'cutout.png',               name: 'Cutout art',    left: '9.4%', width: '83.7%', rise: '31%' },
-    { picture: 'receipt_upright.png',      name: 'Receipt',       left: '48.5%', width: '37.8%', rise: '49%' },
-    { picture: 'postcard_art_upright.png', name: 'Postcard',      left: '17%',  width: '47.1%', rise: '26%' },
-    { picture: 'angel_upright.png',        name: 'Angel sticker', left: '55%',  width: '32.7%', rise: '19%' },
+    { picture: 'cutout.png',               name: 'Cutout art',    left: '0%', width: '83.7%', rise: '44%', rotate: '-90deg' },
+    { picture: 'receipt_upright.png',      name: 'Receipt',       left: '55%', width: '37.8%', rise: '52%' },
+    { picture: 'postcard_art_upright.png', name: 'Postcard',      left: '22%',  width: '47.1%', rise: '38%', rotate: '-90deg' },
+    { picture: 'zine_trimmed.png',         name: 'Zine',          left: '9%',  width: '63%',   rise: '43%' },
+    { picture: 'angel_upright.png',        name: 'Angel sticker', left: '60%',  width: '32.7%', rise: '15%' },
   ],
 
   // The logo on the back of the envelope (it shows whenever the back does).

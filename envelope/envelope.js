@@ -31,6 +31,7 @@ const items = settings.items.map(item => {
   img.style.left = item.left;
   img.style.width = item.width;
   img.dataset.end = `calc(${HIDDEN} - ${item.rise})`;
+  if (item.rotate) img.style.rotate = item.rotate;
   open.insertBefore(img, pocket);
   return img;
 });
