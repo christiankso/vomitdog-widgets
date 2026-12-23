@@ -16,7 +16,7 @@
 window.SHIP_DATE_SETTINGS = {
 
   title: 'YOUR FIRST VMAIL SHIPS IN {issue}',
-  text: '$0 today. You\'ll be charged {charge}, then on the 1st of every month.',
+  text: 'You\'ll be charged on the 1st of every month.',
 
   // The color of the words
   color: 'black',
