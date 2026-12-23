@@ -6,6 +6,7 @@ and each gets its own web address through GitHub Pages:
 | Widget | Folder | Web address |
 |---|---|---|
 | VMAIL envelope | [`envelope/`](envelope/) | `https://yourname.github.io/vomitdog-widgets/envelope/` |
+| VMAIL ship date | [`ship-date/`](ship-date/) | `https://yourname.github.io/vomitdog-widgets/ship-date/` |
 | Shop + cart | [`cart/`](cart/) | `https://yourname.github.io/vomitdog-widgets/cart/` |
 
 The shop's checkout runs on a small server, not GitHub Pages: see

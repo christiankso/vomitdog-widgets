@@ -1,0 +1,39 @@
+/* VMAIL ship date message (standalone, for embedding).
+   See-through background, centered in whatever size box it's given. */
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.ship-title,
+.ship-text {
+  margin: 0;
+  padding: 0 12px;
+  text-wrap: balance; /* no single word left alone on the last line */
+}
+
+.ship-title {
+  font-family: 'M PLUS 1', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.1rem, 4.5vw, 2rem);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.ship-text {
+  margin-top: 8px;
+  font-family: 'M PLUS 1 Code', monospace;
+  font-weight: 400;
+  font-size: clamp(0.85rem, 2.4vw, 1.1rem);
+  line-height: 1.4;
+}
