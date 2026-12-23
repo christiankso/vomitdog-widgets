@@ -1,22 +1,24 @@
 # VMAIL ship date
 
-A message for the VMAIL page that tells people when their first VMAIL ships
-if they subscribe today. It changes by itself with the date.
+A message for the VMAIL page that tells people which VMAIL they'll get first,
+and when they'll be charged, if they subscribe today. It changes by itself on
+the 1st of every month.
 
 Web address: `https://yourname.github.io/vomitdog-widgets/ship-date/`
 
-| Today | What it says |
+| Signs up | What it says |
 |---|---|
-| Jan 1-20 | **Your first VMAIL ships February 1.** Subscribe by January 20 to get the February VMAIL. |
-| Jan 21-31 | **Your first VMAIL ships March 1.** Signups for the February VMAIL are closed. You'll be charged today. |
+| Jan 1-31 | **Your first VMAIL ships in February.** $0 today. You'll be charged February 1, then on the 1st of every month. |
+| Feb 1-28 | **Your first VMAIL ships in March.** $0 today. You'll be charged March 1, then on the 1st of every month. |
 
-The day ends at midnight Pacific time, wherever the visitor is.
+The month changes at 0:00 PST on the 1st, wherever the visitor is. During
+daylight saving time, that's 1:00 AM Pacific.
 
 ## What's in here
 
 | File | What it is | Edit it? |
 |---|---|---|
-| `settings.js` | The cutoff day, the words and their color | **Yes, this is the one** |
+| `settings.js` | The words and their color | **Yes, this is the one** |
 | `index.html`, `ship-date.css`, `ship-date.js` | The message itself | No |
 
 ## Seeing it on another day
@@ -42,13 +44,8 @@ Add a date to the end of the web address:
 
 ## The Subscribe button
 
-This widget is only the message. The button is designed in Readymag and
-links to a Stripe Payment Link, which charges people when they sign up and
-then every month on that same day.
+This widget is only the message. It doesn't charge anyone.
 
-Everyone who pays from the 21st through the 20th gets the VMAIL that ships on
-the next 1st. For example, payments from Dec 21 to Jan 20 get the Feb 1 VMAIL.
-Set the time zone in Stripe's settings to Pacific, so its dates match this message.
-
-If you change the cutoff day here, change it anywhere else it's written too,
-such as the note on Stripe's payment page.
+The message promises $0 today and a charge on the 1st, so the Subscribe button
+has to go to a signup that really works that way. A plain Stripe Payment Link
+doesn't: it can't be set to charge on a certain date.
