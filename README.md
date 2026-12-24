@@ -9,8 +9,10 @@ and each gets its own web address through GitHub Pages:
 | VMAIL ship date | [`ship-date/`](ship-date/) | `https://yourname.github.io/vomitdog-widgets/ship-date/` |
 | Shop + cart | [`cart/`](cart/) | `https://yourname.github.io/vomitdog-widgets/cart/` |
 
-The shop's checkout runs on a small server, not GitHub Pages: see
-[`checkout/`](checkout/).
+Two folders aren't widgets. They run on Cloudflare, not GitHub Pages:
+
+- [`subscribe/`](subscribe/): what the VMAIL Subscribe button links to
+- [`checkout/`](checkout/): takes the shop cart to Stripe (on hold)
 
 Each widget's folder has its own README with how to edit it and how to put
 it on a Readymag page.

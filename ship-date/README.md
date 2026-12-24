@@ -8,8 +8,8 @@ Web address: `https://yourname.github.io/vomitdog-widgets/ship-date/`
 
 | Signs up | What it says |
 |---|---|
-| Jan 1-31 | **Your first VMAIL ships in February.** $0 today. You'll be charged February 1, then on the 1st of every month. |
-| Feb 1-28 | **Your first VMAIL ships in March.** $0 today. You'll be charged March 1, then on the 1st of every month. |
+| Jan 1-31 | **Your first VMAIL ships in February.** You'll be charged on the 1st of every month. |
+| Feb 1-28 | **Your first VMAIL ships in March.** You'll be charged on the 1st of every month. |
 
 The month changes at 0:00 PST on the 1st, wherever the visitor is. During
 daylight saving time, that's 1:00 AM Pacific.
@@ -44,8 +44,5 @@ Add a date to the end of the web address:
 
 ## The Subscribe button
 
-This widget is only the message. It doesn't charge anyone.
-
-The message promises $0 today and a charge on the 1st, so the Subscribe button
-has to go to a signup that really works that way. A plain Stripe Payment Link
-doesn't: it can't be set to charge on a certain date.
+This widget is only the message. The button links to the code in
+[`../subscribe`](../subscribe/), which signs people up and charges them on the 1st.
